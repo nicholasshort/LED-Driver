@@ -311,6 +311,8 @@
         let frameCount = 0;
         let startTime = Date.now();
         let updateInterval = null;
+        let lastSent = null;        // last payload sent by the update loop
+        let repeatPending = false;  // resend a new payload once, in case the first copy was garbled
 
         // Animation state
         let animationActive = false;
@@ -565,11 +567,16 @@
             return sum & 0xFF;
         }
 
-        // Send frame
-        async function sendFrame() {
+        function samePayload(a, b) {
+            if (!a || !b || a.length !== b.length) return false;
+            for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+            return true;
+        }
+
+        // Send frame (builds the current one if no payload is given)
+        async function sendFrame(payload = buildFrame()) {
             if (!writer) return;
 
-            const payload = buildFrame();
             const checksum = calculateChecksum(payload);
 
             // Build header (9 bytes, little-endian)
@@ -629,12 +636,19 @@
                 // So we light up from seg 7 down to seg 0 (bottom to top visually)
                 playGarageDoorAnimation();
 
-                // Start auto-update at 10 FPS
+                // Check for changes 10 times a second; only send when the lights change,
+                // plus one repeat on the next tick. The strips hold their colours in between.
                 updateInterval = setInterval(async () => {
-                    await sendFrame();
-                    if (frameCount % 10 === 0) {
-                        updateStats();
+                    const payload = buildFrame();
+                    if (!samePayload(payload, lastSent)) {
+                        lastSent = payload;
+                        repeatPending = true;
+                        await sendFrame(payload);
+                    } else if (repeatPending) {
+                        repeatPending = false;
+                        await sendFrame(payload);
                     }
+                    updateStats();
                 }, 100);
 
             } catch (error) {
@@ -649,7 +663,7 @@
         document.getElementById('allOnBtn').onclick = allOn;
         document.getElementById('allOffBtn').onclick = allOff;
         document.getElementById('rainbowBtn').onclick = rainbow;
-        document.getElementById('sendFrameBtn').onclick = sendFrame;
+        document.getElementById('sendFrameBtn').onclick = () => sendFrame();
 
         // Quick color buttons
         document.querySelectorAll('.quick-color-btn').forEach(btn => {
