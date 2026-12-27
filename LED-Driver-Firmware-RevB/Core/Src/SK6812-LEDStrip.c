@@ -60,7 +60,15 @@
          }
      }
  
-     if (HAL_TIM_PWM_Start_DMA(stripHandle->timer, stripHandle->channel, (uint32_t*)stripHandle->dma_buf, stripHandle->dma_buf_len) == HAL_OK) {
+     // HAL_TIM_PWM_Start_DMA enables the channel's DMA requests before it enables the channel output.
+     // If the timer is already running (another strip on the same timer started first), an interrupt
+     // between those two steps lets the DMA send bits while the pin is still disabled, so the strip
+     // reads its data shifted. Blocking interrupts across the call keeps the two steps back-to-back.
+     __disable_irq();
+     HAL_StatusTypeDef start_status = HAL_TIM_PWM_Start_DMA(stripHandle->timer, stripHandle->channel, (uint32_t*)stripHandle->dma_buf, stripHandle->dma_buf_len);
+     __enable_irq();
+
+     if (start_status == HAL_OK) {
          stripHandle->dma_done_flag = 0;
          return HAL_OK;
      }
