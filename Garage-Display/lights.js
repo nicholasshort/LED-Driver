@@ -20,7 +20,7 @@
   const SHELVES = 8;
   const LEDS_PER_SHELF = LEDS_PER_STRIP / SHELVES; // 15
 
-  const COLOUR = { r: 255, g: 77, b: 0 };  // garage orange, same as the intro animation
+  const COLOUR = { r: 255, g: 255, b: 255 };  // plain white
   const NORMAL_LEVEL = 0.6;   // every shelf, when no car is open
   const FOCUS_LEVEL = 1.0;    // the open car's shelf
   const DIM_LEVEL = 0.08;     // every other shelf, while a car is open
