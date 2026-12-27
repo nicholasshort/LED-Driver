@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tim Short's Garage — A Historical Collection</title>
+  <meta name="description" content="A curated collection of scale model automobiles, from the horse-drawn carriage to the present day.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="lights.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <nav class="topnav topnav--left">
+      <a href="#collection">Collection</a>
+      <a href="#about">About</a>
+    </nav>
+    <a href="#" class="wordmark" aria-label="Tim Short's Garage — home">Tim Short's Garage</a>
+    <nav class="topnav topnav--right">
+      <button type="button" class="lights-btn" id="lights-btn" data-state="off" aria-live="polite">
+        <span class="lights-btn__dot" aria-hidden="true"></span>
+        <span id="lights-label">Connect lights</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 class="hero__mark" aria-label="Tim Short's Garage">
+        <span>Tim Short's</span>
+        <span>Garage</span>
+      </h1>
+      <p class="hero__lede" id="lede">A collection of model cars, from the horse-drawn carriage to the electric age.</p>
+      <a class="hero__cta" href="#collection">See the collection</a>
+    </section>
+
+    <section class="collection" id="collection">
+      <h2 class="section-title">The collection</h2>
+
+      <div class="toolbar" id="toolbar">
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="q" type="search" placeholder="Search by make, model, person or story" autocomplete="off" aria-label="Search the collection">
+        </div>
+        <div class="filters">
+          <label class="select"><span>Era</span><select id="f-era"></select></label>
+          <label class="select"><span>Country</span><select id="f-country"></select></label>
+          <label class="select"><span>Make</span><select id="f-make"></select></label>
+          <label class="select"><span>Power</span><select id="f-prop"></select></label>
+          <label class="select"><span>Sort by</span>
+            <select id="f-sort">
+              <option value="year">Year</option>
+              <option value="make">Make, A to Z</option>
+              <option value="value">Value today</option>
+              <option value="multiple">Appreciation</option>
+              <option value="shelf">Shelf</option>
+            </select>
+          </label>
+        </div>
+        <div class="toolbar__meta">
+          <span id="count"></span>
+          <button id="clear" class="link-btn" hidden>Clear filters</button>
+        </div>
+      </div>
+
+      <div id="grid" class="grid-wrap"></div>
+    </section>
+
+    <section class="about" id="about">
+      <h2 class="section-title">About the garage</h2>
+      <p>Tim Short's Garage is a private collection of model cars that tells the story of the automobile: the inventions, the designs, and the people behind the wheel.</p>
+      <p>Each model comes with its production run, country of origin, price when new, what the real car is worth today, and a short history. Many have a sound clip, so you can hear the engine the miniature stands in for.</p>
+      <p>Open any model and the cabinet lights pick out the shelf it sits on.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Tim Short's Garage</span>
+  </footer>
+
+  <!-- DETAIL -->
+  <div class="detail" id="detail" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
+    <div class="detail__bar">
+      <button class="icon-btn" id="d-close" aria-label="Close">
+        <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <span class="detail__index" id="d-index"></span>
+      <div class="detail__nav">
+        <button class="icon-btn" id="d-prev" aria-label="Previous model"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="icon-btn" id="d-next" aria-label="Next model"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="detail__scroll" id="d-scroll">
+      <div class="detail__body" id="d-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="lights.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

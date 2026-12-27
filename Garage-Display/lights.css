@@ -1,0 +1,12 @@
+/* Cabinet lights button in the top bar (added for the garage display; not part of the website) */
+.lights-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: inherit; font-size: 14px; color: var(--concrete);
+  background: none; border: 1px solid var(--rule); border-radius: 999px;
+  padding: 7px 14px; cursor: pointer; transition: color .2s, border-color .2s;
+}
+.lights-btn:hover { color: var(--black); border-color: var(--concrete); }
+.lights-btn:disabled { cursor: default; opacity: .6; }
+.lights-btn__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rule); transition: background .3s, box-shadow .3s; }
+.lights-btn[data-state="on"] { color: var(--black); }
+.lights-btn[data-state="on"] .lights-btn__dot { background: rgb(255, 77, 0); box-shadow: 0 0 8px rgba(255, 77, 0, .7); }
